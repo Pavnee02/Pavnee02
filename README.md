@@ -9,7 +9,7 @@ Full-stack developer from Sri Lanka. I build websites, web apps and mobile apps,
 | **Gen-Ardent Immigration**<br>[code](https://github.com/Pavnee02/gen-ardent-immigration) · [live site](https://gen-ardent-immigration.vercel.app) | 16-page site for an immigration consultancy: country and pathway guides, consultation booking, a tour builder | HTML · CSS · JavaScript · JSON |
 | **LAURA**<br>[code](https://github.com/Pavnee02/laura-store) · [live site](https://pavnee02.github.io/laura-store/) | Concept t-shirt store with a WebGL liquid hero, a design-your-own print tool, cart and checkout in LKR | HTML · CSS · JavaScript · WebGL |
 
-### Tools
+### Skills
 
 - **Front end:** HTML · CSS · JavaScript · WebGL
 - **Mobile:** Flutter · Dart
