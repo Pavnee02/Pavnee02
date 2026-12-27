@@ -1,6 +1,6 @@
-<h1 align="center">Hey <img src="images/bunny.svg" height="40" align="center" alt="pink rabbit"> I'm Pavani</h1>
+<h1 align="center">Hey <img src="images/bunny.svg" height="40" alt="pink rabbit"> I'm Pavani</h1>
 
-<img src="images/banner.svg" alt="A girl with long hair, a bow and headphones codes at a pink desk. A pink rabbit in matching headphones sits beside her monitor." width="100%" />
+<img src="images/girl-and-rabbit.svg" alt="A girl with long hair, a bow and headphones codes at a pink desk. A pink rabbit in matching headphones sits beside her monitor." width="100%" />
 
 ## 🎀 About Me
 - 💗 <em>Full-stack developer from Sri Lanka. I build websites, web apps and mobile apps, from the interface down to the database.</em>
