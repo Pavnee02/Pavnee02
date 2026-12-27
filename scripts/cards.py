@@ -85,7 +85,7 @@ def fetch():
       contributionsCollection{totalCommitContributions contributionCalendar{totalContributions
         weeks{contributionDays{date contributionCount}}}}
       repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false){nodes{
-        stargazerCount homepageUrl languages(first:10){edges{size node{name}}}}}}}"""
+        name stargazerCount homepageUrl languages(first:10){edges{size node{name}}}}}}}"""
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         json.dumps({"query": query, "variables": {"u": USER}}).encode(),
@@ -117,23 +117,23 @@ def main():
     card("stats", 495, 195, "github stats", "GitHub stats: " + ", ".join(f"{n} {t}" for n, t in stats),
          "".join(pixel(str(n), 30 + step * (i + .5), 82, 6, "#fff", "middle") + label(t, 30 + step * (i + .5), 150)
                  for i, (n, t) in enumerate(stats))
-         + label(f"past year, as of {today.day} {today:%b %Y}", 465, 45, 11.5, "#E3A9BA", "end"))
+         + label("past year", 465, 45, 11.5, "#E3A9BA", "end"))
 
     # Streak: a heart that beats around the current streak, or the best one between streaks.
     busiest = max(sum(d["contributionCount"] for d in w) for w in weeks)
     centre = (current, "current streak") if current else (longest, "longest streak")
     right = (longest, "longest streak") if current else (busiest, "busiest week")
     heart = "M0 12C-5-8-36-7-34 18-32 36-12 45 0 58 12 45 32 36 34 18 36-7 5-8 0 12Z"
-    card("streak", 495, 195, "streak", f"Current streak {current} days, longest streak {longest} days",
+    card("streak", 495, 195, "streak", f"Streak in days: {current} current, {longest} longest",
          pixel(str(sum(1 for c in counts if c)), 105, 82, 6, "#fff", "middle") + label("active days", 105, 150)
          + f'<g transform="translate(247.500 60) scale(1.25)"><path class="h" d="{heart}" fill="#F58FAE" stroke="#FFD3DE" stroke-width="2"/></g>'
          + pixel(str(centre[0]), 247.5, 79, 5, "#5A2740", "middle") + label(centre[1], 247.5, 155, 14, "#FFE9EE", weight=700)
          + pixel(str(right[0]), 390, 82, 6, "#fff", "middle") + label(right[1], 390, 150),
          ".h{transform-box:fill-box;transform-origin:center;animation:h 1.8s ease-in-out infinite}@keyframes h{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.07)}28%{transform:scale(.98)}}")
 
-    # Languages, by bytes of code across public repos.
+    # Languages, by bytes of code across public repos, minus this one (it only holds this script).
     size = {}
-    for r in repos:
+    for r in (r for r in repos if r["name"] != USER):
         for e in r["languages"]["edges"]:
             size[e["node"]["name"]] = size.get(e["node"]["name"], 0) + e["size"]
     total = sum(size.values()) or 1
@@ -187,9 +187,11 @@ def main():
     # The rabbit hops along the year and lands on every active week.
     cell = lambda c, r: (59 + c * 14, 74 + r * 14)
     body, best = "", max(max(counts), 1)
+    # Every week gets all 7 squares, so the picture (and the repo) only changes when the data does.
     for c, w in enumerate(weeks):
-        for d in w:
-            n, (cx, cy) = d["contributionCount"], cell(c, (date.fromisoformat(d["date"]).weekday() + 1) % 7)
+        on = {(date.fromisoformat(d["date"]).weekday() + 1) % 7: d["contributionCount"] for d in w}
+        for r in range(7):
+            n, (cx, cy) = on.get(r, 0), cell(c, r)
             body += (f'<rect x="{cx}" y="{cy}" width="11" height="11" rx="3" '
                      + (f'fill="{["#D9668A", "#F58FAE", "#FFC2D3"][min(2, 3 * n // (best + 1))]}" class="on"/>' if n else 'fill="#fff" fill-opacity=".1"/>'))
     stops = []
