@@ -23,25 +23,28 @@
 ## 🧋 Languages & Tools
 
 > ## Programming Languages
-<p align="center"><img src="images/skills/languages-used.svg" alt="JavaScript, Java, Dart" /></p>
+<p align="center"><img src="images/stack/languages.svg" alt="JavaScript, TypeScript, Python, Java, C++, PHP, Dart" /></p>
 
 > ## Frontend
-<p align="center"><img src="images/skills/frontend.svg" alt="HTML5, CSS3, Tailwind CSS, Flutter" /></p>
+<p align="center"><img src="images/stack/frontend.svg" alt="HTML5, CSS3, React, Next.js, Astro, Tailwind CSS, Bootstrap, Flutter" /></p>
 
 > ## Backend
-<p align="center"><img src="images/skills/backend.svg" alt="Node.js, Spring Boot" /></p>
+<p align="center"><img src="images/stack/backend.svg" alt="Node.js, Express, Spring Boot, GraphQL, REST APIs, WebSockets" /></p>
 
 > ## Database
-<p align="center"><img src="images/skills/database.svg" alt="SQL Server" /></p>
+<p align="center"><img src="images/stack/databases.svg" alt="PostgreSQL, MySQL, MongoDB, Redis, SQLite, SQL Server" /></p>
 
 > ## DevOps & Cloud
-<p align="center"><img src="images/skills/cloud.svg" alt="Vercel, GitHub" /></p>
+<p align="center"><img src="images/stack/devops.svg" alt="Docker, Kubernetes, AWS, Google Cloud, Azure, Jenkins, Vercel, GitHub" /></p>
+
+> ## UI/UX & Brand Design
+<p align="center"><img src="images/stack/design.svg" alt="Figma, Illustrator, Photoshop, After Effects, Canva, Design Systems, Tokens Studio" /></p>
+
+> ## Growth & Funnels
+<p align="center"><img src="images/stack/growth.svg" alt="Meta Ads Manager, Google Analytics 4, WhatsApp Business API, Looker Studio" /></p>
 
 > ## Tools
-<p align="center"><img src="images/skills/tools.svg" alt="Git, VS Code, Figma, Photoshop, Illustrator, Canva" /></p>
-
-> ## Learning Next 🌱
-<p align="center"><img src="images/skills/learning.svg" alt="TypeScript, Python, C++, PHP, React, Next.js, Bootstrap, Express, MySQL, PostgreSQL, MongoDB, Redis, SQLite, Docker, Kubernetes, AWS, Google Cloud, Azure, Jenkins, Postman, Webpack, Vite" /></p>
+<p align="center"><img src="images/stack/toolkit.svg" alt="Git, VS Code, Postman, Webpack, Vite" /></p>
 
 ## 🐇 Projects
 
